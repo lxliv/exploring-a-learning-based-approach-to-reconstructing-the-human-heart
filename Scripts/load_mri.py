@@ -173,6 +173,6 @@ axes[2].set_title('MRI + Mask Overlay')
 axes[2].axis('off')
 
 plt.tight_layout()
-plt.savefig('../Results/patient001_slice5_overlay.png', dpi=150, bbox_inches='tight')
+plt.savefig('C:/Users/mccannbr/Desktop/Laidlaw_Project/Results/patient001_slice5_overlay.png', dpi=150, bbox_inches='tight')
 print(f"Saved visualization to Results/patient001_slice5_overlay.png")
 plt.show()
