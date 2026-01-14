@@ -1,11 +1,11 @@
+# Something I would like to note is the seg mask I chose to make this specific 3d slice was patient 22
+
 import nibabel as nib
 import numpy as np
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from skimage import measure
 import os
-
-# This is patient 22 just adjust for the patient
 
 # Patient to process
 patient_id = "patient022"
