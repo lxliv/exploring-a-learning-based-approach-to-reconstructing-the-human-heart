@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from skimage import measure
 import os
+import glob  
 
-# works till 1 to 100 bar 90 because of 90 having some duplicate nonesense so just do it seperately
 # Paths
 base_folder = 'C:/Users/mccannbr/Downloads/ACDC/ACDC/database/training/'
 results_folder = 'C:/Users/mccannbr/Desktop/Laidlaw_Project/Results/3D_Models/'
@@ -28,13 +28,19 @@ for patient_id in patients:
     try:
         # Paths
         patient_folder = os.path.join(base_folder, patient_id)
-        mask_file = os.path.join(patient_folder, f'{patient_id}_frame01_gt.nii.gz')
         
-        # Skip if file doesn't exist
-        if not os.path.exists(mask_file):
-            print(f"  Skipping {patient_id} (mask file not found)")
+        # Find any available ground truth mask file
+        mask_files = glob.glob(os.path.join(patient_folder, f'{patient_id}_frame*_gt.nii.gz'))
+        
+        # Skip if no mask files found
+        if not mask_files:
+            print(f"  Skipping {patient_id} (no mask files found)")
             failed += 1
             continue
+        
+        # Use the first available mask
+        mask_file = mask_files[0]
+        print(f"  Using: {os.path.basename(mask_file)}")
         
         # Load mask
         mask_img = nib.load(mask_file)
@@ -157,7 +163,7 @@ for patient_id in patients:
         plt.savefig(output_path, dpi=150, bbox_inches='tight')
         plt.close()  # Close to free memory
         
-        print(f"  ✓  Saved {patient_id}_3D_reconstruction.png")
+        print(f"  ✓ Saved {patient_id}_3D_reconstruction.png")
         successful += 1
         
     except Exception as e:
