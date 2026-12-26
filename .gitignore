@@ -1,0 +1,12 @@
+# Patient data and trained models never go into git
+ACDC/
+data/
+fake_data/
+runs/
+*.nii
+*.nii.gz
+*.pt
+*.zip
+__pycache__/
+RUN_IN_COLAB.ipynb
+results/*.html
